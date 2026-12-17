@@ -1,0 +1,2 @@
+# Fabric Git integration target folder for the DEV workspace (ws-lv-dev).
+# Fabric writes item folders here (e.g. lh_bronze.Lakehouse) when you commit from the workspace.

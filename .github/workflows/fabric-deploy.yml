@@ -1,0 +1,45 @@
+name: fabric-deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target stage"
+        type: choice
+        options: [test, prod]
+        required: true
+      workspace_id:
+        description: "Target Fabric workspace id (GUID)"
+        required: true
+      prune:
+        description: "Remove orphan items in target"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Configure required reviewers on this Environment (Settings -> Environments) for the approval gate.
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install deploy dependencies
+        run: python -m pip install --upgrade pip fabric-cicd azure-identity
+      - name: deploy items (fabric-cicd)
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          python poc/scripts/fabric_deploy.py \
+            --workspace-id "${{ inputs.workspace_id }}" \
+            --environment "${{ inputs.environment }}" \
+            --repo-dir poc/fabric/workspaces/ws-lv-dev \
+            ${{ inputs.prune && '--prune' || '' }}

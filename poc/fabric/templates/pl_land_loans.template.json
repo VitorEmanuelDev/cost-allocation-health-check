@@ -1,0 +1,31 @@
+{
+  "name": "pl_land_loans",
+  "properties": {
+    "description": "Land Business Central loans into lh_bronze (pl_land_loans)",
+    "activities": [
+      {
+        "name": "Notebook_LandLoans",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0:30:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 30
+        },
+        "typeProperties": {
+          "notebookId": "<nb_land_loans item id>",
+          "workspaceId": "<target workspace id>",
+          "parameters": {
+            "env": "@pipeline().parameters.env"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "env": {
+        "type": "String",
+        "defaultValue": "dev"
+      }
+    }
+  }
+}

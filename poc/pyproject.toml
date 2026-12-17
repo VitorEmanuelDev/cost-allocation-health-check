@@ -1,0 +1,13 @@
+[project]
+name = "lvops"
+version = "0.1.0"
+description = "LoanVision DataOps control plane (reference POC)"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Managed-cloud profile helpers (installed only when you opt in)
+managed = ["fabric-cicd>=1.6.0", "azure-identity"]
+
+[tool.setuptools.packages.find]
+include = ["lvops*"]

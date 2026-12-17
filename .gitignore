@@ -21,3 +21,10 @@ __pycache__/
 # ---------------------------------------------------------------------
 outputs/finance_health.db
 outputs/run_metadata.json
+
+# ---------------------------------------------------------------------
+# DataOps POC runtime state (reference profile)
+# ---------------------------------------------------------------------
+poc/.lvops/
+poc/.venv/
+poc/**/__pycache__/

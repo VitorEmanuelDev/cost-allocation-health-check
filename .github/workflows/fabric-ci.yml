@@ -1,0 +1,27 @@
+name: fabric-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, "spec/dataops-platform-poc", "fabric/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: poc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: lint (compile lvops)
+        run: python -m lvops ci simulate lint
+      - name: unit tests (offline reference profile)
+        run: python -m lvops ci simulate test
+      - name: validate Fabric workspace folders (when present)
+        run: python -m lvops ci simulate validate

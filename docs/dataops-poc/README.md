@@ -27,6 +27,7 @@ folder is **explanatory architecture documentation**: it explains *why* the syst
 | [`glossary.md`](glossary.md) | Concepts primer | Plain-language definitions of every term used (Snowflake, Fabric, Iceberg, OIDC, …) | Everyone |
 | [`meeting-talking-points.md`](meeting-talking-points.md) | Discussion guide | Elevator pitch, crisp explanations, likely questions and answers, how to frame trade-offs | Presenter |
 | [`SPEC.md`](SPEC.md) | Specification | Normative requirements, interfaces, acceptance criteria | Implementers |
+| [`FABRIC_CICD_POC.md`](FABRIC_CICD_POC.md) | Implementation runbook + demo script | Live Fabric CI/CD for landing data (Git integration + deployment pipelines + `fabric-cicd`) | Implementers, presenter |
 
 ---
 
